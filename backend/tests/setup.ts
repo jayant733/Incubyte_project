@@ -1,5 +1,3 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
 import { afterAll, beforeAll, beforeEach } from 'vitest';
 
 process.env.NODE_ENV = 'test';
@@ -11,17 +9,7 @@ process.env.LOG_LEVEL = 'silent';
 
 import { prisma } from '../src/config/prisma';
 
-let isSchemaSynced = false;
-
 beforeAll(async () => {
-  if (!isSchemaSynced) {
-    execSync('npx prisma db push --skip-generate --accept-data-loss', {
-      cwd: path.resolve(__dirname, '..'),
-      env: { ...process.env, DATABASE_URL: 'file:./test.db' },
-      stdio: 'pipe',
-    });
-    isSchemaSynced = true;
-  }
   await prisma.$connect();
 });
 
