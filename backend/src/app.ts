@@ -1,7 +1,9 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env';
+import { swaggerSpec } from './config/swagger';
 import { apiLimiter } from './middleware/rateLimit.middleware';
 import { requestLogger } from './middleware/requestLogger.middleware';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
@@ -33,6 +35,11 @@ export function createApp() {
       },
     });
   });
+
+  app.get('/api-docs.json', (_req: Request, res: Response) => {
+    res.status(200).json(swaggerSpec);
+  });
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
   app.use('/api/auth', authRouter);
   app.use('/api/events', eventsRouter);
