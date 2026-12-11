@@ -295,7 +295,7 @@ export function AdminEventsPage() {
 
               <div className="grid grid-cols-2 gap-2">
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-on-surface">Price ($)</span>
+                  <span className="font-label text-label-sm text-on-surface">Price (₹)</span>
                   <input
                     type="number"
                     min="0"

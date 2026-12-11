@@ -15,7 +15,7 @@ export function formatEventDateTime(isoString: string): string {
 }
 
 export function formatCurrency(amount: number): string {
-  return `$${amount.toFixed(2)}`;
+  return `₹${amount.toFixed(2)}`;
 }
 
 export function formatShortDate(isoString: string): string {

@@ -179,7 +179,7 @@ export function EventsDashboardPage() {
 
             <div className="lg:col-span-2 grid grid-cols-2 gap-2">
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface">Min ($)</span>
+                <span className="font-label text-label-sm text-on-surface">Min (₹)</span>
                 <input
                   type="number"
                   min="0"
@@ -190,7 +190,7 @@ export function EventsDashboardPage() {
                 />
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface">Max ($)</span>
+                <span className="font-label text-label-sm text-on-surface">Max (₹)</span>
                 <input
                   type="number"
                   min="0"
