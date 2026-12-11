@@ -57,3 +57,43 @@ export function bookEventTickets(eventId: string, tickets: number): Promise<Book
     body: JSON.stringify({ tickets }),
   });
 }
+
+export interface EventMutationPayload {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string;
+  ticketPrice: number;
+  seatsAvailable: number;
+}
+
+export function createEvent(payload: EventMutationPayload): Promise<EventItem> {
+  return apiRequest<EventItem>('/api/events', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateEvent(
+  eventId: string,
+  payload: Partial<EventMutationPayload>
+): Promise<EventItem> {
+  return apiRequest<EventItem>(`/api/events/${eventId}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteEvent(eventId: string): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>(`/api/events/${eventId}`, {
+    method: 'DELETE',
+  });
+}
+
+export function addEventSeats(eventId: string, seats: number): Promise<EventItem> {
+  return apiRequest<EventItem>(`/api/events/${eventId}/add-seats`, {
+    method: 'POST',
+    body: JSON.stringify({ seats }),
+  });
+}
