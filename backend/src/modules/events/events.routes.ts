@@ -10,6 +10,8 @@ import {
   searchEventsQuerySchema,
   updateEventSchema,
 } from './events.schema';
+import { bookingsController } from '../bookings/bookings.controller';
+import { addSeatsSchema, bookTicketsSchema } from '../bookings/bookings.schema';
 
 const eventsRouter = Router();
 
@@ -46,6 +48,19 @@ eventsRouter.delete(
   authorize(UserRole.ADMIN),
   validate({ params: eventIdParamSchema }),
   (req, res) => eventsController.remove(req, res)
+);
+
+eventsRouter.post(
+  '/:id/book',
+  validate({ params: eventIdParamSchema, body: bookTicketsSchema }),
+  (req, res) => bookingsController.book(req, res)
+);
+
+eventsRouter.post(
+  '/:id/add-seats',
+  authorize(UserRole.ADMIN),
+  validate({ params: eventIdParamSchema, body: addSeatsSchema }),
+  (req, res) => bookingsController.addSeats(req, res)
 );
 
 export { eventsRouter };
