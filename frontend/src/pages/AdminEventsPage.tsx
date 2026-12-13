@@ -9,7 +9,7 @@ import {
 } from '../api/events';
 import { Navbar } from '../components/Navbar';
 import type { EventItem } from '../types/api';
-import { formatCurrency, formatEventDateTime } from '../utils/format';
+import { formatCurrency, formatEventDateTime, getCategoryPoster } from '../utils/format';
 
 interface EventFormState {
   eventCode: string;
@@ -166,19 +166,25 @@ export function AdminEventsPage() {
     <div className="min-h-screen flex flex-col justify-between bg-surface">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-10">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8">
         {/* Page Header */}
-        <section className="flex flex-col items-start gap-4">
-          <span className="inline-block bg-secondary text-on-secondary border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-2 font-label text-label-md">
+        <section
+          className="relative overflow-hidden border-2 border-outline shadow-[6px_6px_0px_#0F172A] p-6 sm:p-8 bg-cover bg-center flex flex-col items-start gap-3"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.68)), url("/images/theatre-bg.jpg")',
+          }}
+        >
+          <span className="inline-block bg-bms-red text-white border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-2 font-label text-label-md">
             Admin Console
           </span>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-white text-balance">
             Manage{' '}
             <span className="inline-block bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 -rotate-1 shadow-[3px_3px_0px_#0F172A]">
               Events &amp; Seats
             </span>
           </h1>
-          <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+          <p className="font-body text-body-lg text-slate-200 text-pretty max-w-prose">
             Create new events, update schedules or pricing, add extra seat capacity, and remove
             cancelled shows.
           </p>
@@ -372,32 +378,39 @@ export function AdminEventsPage() {
                   key={ev.id}
                   className="bg-surface-container-lowest text-on-surface border-2 border-outline rounded-none p-5 sm:p-6 shadow-[4px_4px_0px_#0F172A] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5"
                 >
-                  <div className="flex flex-col gap-2 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="bg-inverse-surface text-inverse-on-surface px-2.5 py-0.5 font-label text-label-sm">
-                        {ev.eventCode}
-                      </span>
-                      <span className="bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 font-label text-label-sm uppercase">
-                        {ev.category}
-                      </span>
-                      <span className="font-label text-label-md text-on-surface tabular-nums">
-                        {formatCurrency(ev.ticketPrice)} · {ev.seatsAvailable} seats left
-                      </span>
-                    </div>
-                    <h3 className="font-headline text-title-lg text-on-surface">{ev.name}</h3>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-on-surface-variant">
-                      <span className="inline-flex items-center gap-1 font-body text-body-sm">
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                          location_on
+                  <div className="flex items-start gap-4 min-w-0">
+                    <img
+                      src={getCategoryPoster(ev.category)}
+                      alt={ev.name}
+                      className="w-16 h-16 object-cover border-2 border-outline shrink-0 shadow-[2px_2px_0px_#0F172A]"
+                    />
+                    <div className="flex flex-col gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="bg-bms-red text-white px-2.5 py-0.5 font-label text-label-sm">
+                          {ev.eventCode}
                         </span>
-                        {ev.venue}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-body text-body-sm tabular-nums">
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                          calendar_today
+                        <span className="bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 font-label text-label-sm uppercase">
+                          {ev.category}
                         </span>
-                        {formatEventDateTime(ev.dateTime)}
-                      </span>
+                        <span className="font-label text-label-md text-on-surface tabular-nums">
+                          {formatCurrency(ev.ticketPrice)} · {ev.seatsAvailable} seats left
+                        </span>
+                      </div>
+                      <h3 className="font-headline text-title-lg text-on-surface">{ev.name}</h3>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-on-surface-variant">
+                        <span className="inline-flex items-center gap-1 font-body text-body-sm">
+                          <span className="material-symbols-outlined text-[16px] text-bms-red" aria-hidden="true">
+                            location_on
+                          </span>
+                          {ev.venue}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-body text-body-sm tabular-nums">
+                          <span className="material-symbols-outlined text-[16px] text-tertiary" aria-hidden="true">
+                            calendar_today
+                          </span>
+                          {formatEventDateTime(ev.dateTime)}
+                        </span>
+                      </div>
                     </div>
                   </div>
 

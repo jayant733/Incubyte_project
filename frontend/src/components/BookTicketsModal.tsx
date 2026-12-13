@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ApiClientError } from '../api/client';
 import { bookEventTickets } from '../api/events';
 import type { BookingItem, EventItem } from '../types/api';
-import { formatCurrency, formatEventDateTime } from '../utils/format';
+import { formatCurrency, formatEventDateTime, getCategoryPoster } from '../utils/format';
 
 interface BookTicketsModalProps {
   event: EventItem;
@@ -42,17 +42,24 @@ export function BookTicketsModal({ event, onClose, onBooked }: BookTicketsModalP
       aria-labelledby="book-modal-title"
     >
       <article className="bg-surface-container-lowest text-on-surface border-2 border-outline rounded-none p-6 sm:p-8 shadow-[6px_6px_0px_#0F172A] max-w-lg w-full flex flex-col gap-6">
-        <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4 border-b-2 border-outline-variant pb-4">
-          <div className="flex flex-col gap-1 min-w-0">
-            <span className="inline-block self-start bg-inverse-surface text-inverse-on-surface px-2 py-0.5 font-label text-label-sm">
-              {event.eventCode}
-            </span>
-            <h3 id="book-modal-title" className="font-headline text-headline-md text-on-surface mt-1">
-              {event.name}
-            </h3>
-            <p className="font-body text-body-sm text-on-surface-variant">
-              {event.venue} · {formatEventDateTime(event.dateTime)}
-            </p>
+        <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 border-b-2 border-outline-variant pb-4">
+          <div className="flex items-start gap-3.5 min-w-0">
+            <img
+              src={getCategoryPoster(event.category)}
+              alt={event.name}
+              className="w-16 h-16 object-cover border-2 border-outline shrink-0 shadow-[2px_2px_0px_#0F172A]"
+            />
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="inline-block self-start bg-bms-red text-white px-2 py-0.5 font-label text-label-sm">
+                {event.eventCode}
+              </span>
+              <h3 id="book-modal-title" className="font-headline text-title-lg text-on-surface mt-0.5">
+                {event.name}
+              </h3>
+              <p className="font-body text-body-sm text-on-surface-variant">
+                {event.venue} · {formatEventDateTime(event.dateTime)}
+              </p>
+            </div>
           </div>
           <span className="font-headline text-title-lg text-on-surface tabular-nums sm:shrink-0">
             {formatCurrency(event.ticketPrice)} / ticket

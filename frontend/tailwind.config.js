@@ -9,6 +9,8 @@ export default {
         'on-primary': '#0F172A',
         'primary-container': '#E0F2FE',
         'on-primary-container': '#0F172A',
+        'bms-red': '#E11D48',
+        'bms-red-dark': '#BE123C',
         secondary: '#FB7185',
         'on-secondary': '#0F172A',
         'secondary-container': '#FFE4E6',

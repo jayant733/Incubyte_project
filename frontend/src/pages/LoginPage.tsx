@@ -62,10 +62,10 @@ export function LoginPage() {
             className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary"
           >
             <span
-              className="inline-flex items-center justify-center w-9 h-9 bg-primary border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
+              className="inline-flex items-center justify-center w-9 h-9 bg-bms-red border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
               aria-hidden="true"
             >
-              <span className="material-symbols-outlined text-[20px] text-on-primary">
+              <span className="material-symbols-outlined text-[20px] text-white">
                 confirmation_number
               </span>
             </span>
@@ -92,12 +92,18 @@ export function LoginPage() {
       </header>
 
       {/* Main Auth Content */}
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
+      <main
+        className="flex-1 flex items-center justify-center px-6 py-12 relative bg-cover bg-center"
+        style={{
+          backgroundImage:
+            'linear-gradient(to bottom right, rgba(248, 250, 252, 0.90), rgba(255, 228, 230, 0.84)), url("/images/theatre-bg.jpg")',
+        }}
+      >
         <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Editorial Column */}
           <section className="lg:col-span-5 flex flex-col gap-6">
             <div className="flex flex-col items-start gap-2">
-              <span className="inline-block bg-secondary text-on-secondary border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-2 font-label text-label-md">
+              <span className="inline-block bg-bms-red text-white border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-2 font-label text-label-md">
                 Welcome back
               </span>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance mt-2">
@@ -114,20 +120,26 @@ export function LoginPage() {
               seats, and manage your bookings.
             </p>
 
-            {/* Dark Slate Live Ticket Stub Card */}
-            <div className="bg-inverse-surface text-inverse-on-surface border-2 border-outline p-6 shadow-[6px_6px_0px_#0F172A] flex flex-col gap-4 max-w-sm">
+            {/* Dark Slate Live Ticket Stub Card with Theatre Backdrop */}
+            <div
+              className="relative overflow-hidden bg-inverse-surface text-inverse-on-surface border-2 border-outline p-6 shadow-[6px_6px_0px_#0F172A] flex flex-col gap-4 max-w-sm bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to top, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.72)), url("/images/poster-theatre.jpg")',
+              }}
+            >
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2">
                   <span
-                    className="w-2.5 h-2.5 rounded-full bg-secondary inline-block"
+                    className="w-2.5 h-2.5 rounded-full bg-bms-red inline-block animate-pulse"
                     aria-hidden="true"
                   />
                   <span className="font-label text-label-sm uppercase tracking-wider text-inverse-on-surface">
                     NOW BOOKING
                   </span>
                 </div>
-                <span className="bg-inverse-primary text-on-primary px-2 py-0.5 font-label text-label-sm">
-                  PVR INOX • 120 SEATS LEFT
+                <span className="bg-bms-red text-white px-2 py-0.5 font-label text-label-sm">
+                  PVR INOX • IMAX
                 </span>
               </div>
               <div className="py-3 text-center flex flex-col gap-1">
@@ -135,7 +147,7 @@ export function LoginPage() {
                   FRIDAY PREMIERE
                 </span>
                 <span className="font-headline text-headline-lg-mobile text-inverse-on-surface">
-                  Neon Horizon Live
+                  Interstellar IMAX Laser
                 </span>
               </div>
             </div>

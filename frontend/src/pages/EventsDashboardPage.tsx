@@ -9,7 +9,7 @@ import {
 import { BookTicketsModal } from '../components/BookTicketsModal';
 import { Navbar } from '../components/Navbar';
 import type { BookingItem, EventItem } from '../types/api';
-import { formatCurrency, formatEventDateTime } from '../utils/format';
+import { formatCurrency, formatEventDateTime, getCategoryPoster } from '../utils/format';
 
 const EMPTY_FILTERS: EventSearchFilters = {
   name: '',
@@ -105,21 +105,33 @@ export function EventsDashboardPage() {
     <div className="min-h-screen flex flex-col justify-between bg-surface">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-10">
-        {/* Hero / Page Header */}
-        <section className="flex flex-col items-start gap-4">
-          <span className="inline-block bg-secondary text-on-secondary border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-2 font-label text-label-md">
-            Live &amp; Upcoming
-          </span>
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8">
+        {/* Theatre Hero Banner */}
+        <section
+          className="relative overflow-hidden border-2 border-outline shadow-[6px_6px_0px_#0F172A] p-6 sm:p-10 bg-cover bg-center flex flex-col items-start gap-4"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.65)), url("/images/theatre-bg.jpg")',
+          }}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 bg-bms-red text-white border-2 border-outline px-3 py-1 shadow-[3px_3px_0px_#0F172A] -rotate-1 font-label text-label-md">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true" />
+              Live &amp; In Cinemas
+            </span>
+            <span className="inline-block bg-primary text-on-primary border-2 border-outline px-3 py-1 font-label text-label-sm uppercase">
+              PVR INOX • BookMyShow Partner
+            </span>
+          </div>
+          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-white text-balance">
             Discover &amp; book{' '}
-            <span className="inline-block bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 -rotate-1 shadow-[3px_3px_0px_#0F172A]">
+            <span className="inline-block bg-bms-red text-white border-2 border-outline px-2.5 py-0.5 -rotate-1 shadow-[3px_3px_0px_#0F172A]">
               upcoming events
             </span>
           </h1>
-          <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
-            Browse PVR INOX premieres, concerts, conferences, sports, and theatre shows with
-            real-time seat counts.
+          <p className="font-body text-body-lg text-slate-200 text-pretty max-w-prose">
+            Browse PVR INOX IMAX premieres, live concerts, stadium sports, and theatre shows with
+            real-time seat availability.
           </p>
         </section>
 
@@ -316,66 +328,79 @@ export function EventsDashboardPage() {
                 return (
                   <article
                     key={ev.id}
-                    className="h-full bg-surface-container-lowest text-on-surface border-2 border-outline rounded-none p-6 shadow-[6px_6px_0px_#0F172A] flex flex-col justify-between gap-5"
+                    className="group h-full bg-surface-container-lowest text-on-surface border-2 border-outline rounded-none shadow-[6px_6px_0px_#0F172A] flex flex-col justify-between overflow-hidden"
                   >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="bg-inverse-surface text-inverse-on-surface px-2.5 py-1 font-label text-label-sm">
-                          {ev.eventCode}
-                        </span>
-                        <span className="bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 font-label text-label-sm uppercase">
-                          {ev.category}
-                        </span>
+                    {/* Poster Header */}
+                    <div>
+                      <div className="relative h-44 w-full border-b-2 border-outline overflow-hidden bg-inverse-surface">
+                        <img
+                          src={getCategoryPoster(ev.category)}
+                          alt={ev.name}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30" />
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                          <span className="bg-bms-red text-white border border-outline px-2.5 py-0.5 font-label text-label-sm shadow-[2px_2px_0px_#0F172A]">
+                            {ev.eventCode}
+                          </span>
+                          <span className="bg-primary-container text-on-primary-container border border-outline px-2.5 py-0.5 font-label text-label-sm uppercase">
+                            {ev.category}
+                          </span>
+                        </div>
                       </div>
 
-                      <h3 className="font-headline text-title-lg text-on-surface">{ev.name}</h3>
+                      <div className="p-5 flex flex-col gap-3">
+                        <h3 className="font-headline text-title-lg text-on-surface leading-snug">
+                          {ev.name}
+                        </h3>
 
-                      <div className="flex flex-col gap-2.5">
-                        <div className="flex items-center gap-2 text-on-surface-variant">
-                          <span
-                            className="material-symbols-outlined text-[18px] shrink-0"
-                            aria-hidden="true"
-                          >
-                            location_on
-                          </span>
-                          <span className="font-body text-body-sm">{ev.venue}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-on-surface-variant">
-                          <span
-                            className="material-symbols-outlined text-[18px] shrink-0"
-                            aria-hidden="true"
-                          >
-                            calendar_today
-                          </span>
-                          <span className="font-body text-body-sm tabular-nums">
-                            {formatEventDateTime(ev.dateTime)}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2 pt-1">
-                          <span
-                            className="material-symbols-outlined text-[18px] text-on-surface shrink-0"
-                            aria-hidden="true"
-                          >
-                            event_seat
-                          </span>
-                          <span
-                            className={
-                              isSoldOut || isPast
-                                ? 'bg-secondary-container text-error border-2 border-outline px-2.5 py-0.5 font-label text-label-sm'
-                                : 'bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 font-label text-label-sm tabular-nums'
-                            }
-                          >
-                            {isPast
-                              ? 'STARTED'
-                              : isSoldOut
-                                ? 'SOLD OUT'
-                                : `${ev.seatsAvailable} seats left`}
-                          </span>
+                        <div className="flex flex-col gap-2">
+                          <div className="flex items-center gap-2 text-on-surface-variant">
+                            <span
+                              className="material-symbols-outlined text-[18px] text-bms-red shrink-0"
+                              aria-hidden="true"
+                            >
+                              location_on
+                            </span>
+                            <span className="font-body text-body-sm">{ev.venue}</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-on-surface-variant">
+                            <span
+                              className="material-symbols-outlined text-[18px] text-tertiary shrink-0"
+                              aria-hidden="true"
+                            >
+                              calendar_today
+                            </span>
+                            <span className="font-body text-body-sm tabular-nums">
+                              {formatEventDateTime(ev.dateTime)}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 pt-1">
+                            <span
+                              className="material-symbols-outlined text-[18px] text-on-surface shrink-0"
+                              aria-hidden="true"
+                            >
+                              event_seat
+                            </span>
+                            <span
+                              className={
+                                isSoldOut || isPast
+                                  ? 'bg-secondary-container text-bms-red border-2 border-outline px-2.5 py-0.5 font-label text-label-sm'
+                                  : 'bg-primary-container text-on-primary-container border-2 border-outline px-2.5 py-0.5 font-label text-label-sm tabular-nums'
+                              }
+                            >
+                              {isPast
+                                ? 'STARTED'
+                                : isSoldOut
+                                  ? 'SOLD OUT'
+                                  : `${ev.seatsAvailable} seats left`}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
 
-                    <footer className="pt-4 border-t-2 border-outline-variant flex items-center justify-between gap-3">
+                    <footer className="px-5 py-4 border-t-2 border-outline-variant flex items-center justify-between gap-3 bg-surface-container-low">
                       <span className="font-headline text-headline-md text-on-surface tabular-nums">
                         {formatCurrency(ev.ticketPrice)}
                       </span>
@@ -393,7 +418,7 @@ export function EventsDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedEvent(ev)}
-                          className="inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary border-2 border-outline px-4 py-2.5 shadow-[3px_3px_0px_#0F172A] transition-transform duration-state-change ease-state-change hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0F172A] cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 bg-bms-red text-white border-2 border-outline px-4 py-2.5 shadow-[3px_3px_0px_#0F172A] transition-transform duration-state-change ease-state-change hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0F172A] cursor-pointer"
                         >
                           <span className="font-label text-label-md">Book Tickets</span>
                           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

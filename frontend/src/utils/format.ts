@@ -27,3 +27,18 @@ export function formatShortDate(isoString: string): string {
     year: 'numeric',
   });
 }
+
+export function getCategoryPoster(category: string): string {
+  switch (category.trim().toLowerCase()) {
+    case 'concert':
+      return '/images/poster-concert.jpg';
+    case 'theatre':
+      return '/images/poster-theatre.jpg';
+    case 'sports':
+      return '/images/poster-sports.jpg';
+    case 'conference':
+      return '/images/poster-conference.jpg';
+    default:
+      return '/images/theatre-bg.jpg';
+  }
+}

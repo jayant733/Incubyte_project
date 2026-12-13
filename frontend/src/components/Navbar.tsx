@@ -18,16 +18,21 @@ export function Navbar() {
           className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary"
         >
           <span
-            className="inline-flex items-center justify-center w-9 h-9 bg-primary border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
+            className="inline-flex items-center justify-center w-9 h-9 bg-bms-red border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
             aria-hidden="true"
           >
-            <span className="material-symbols-outlined text-[20px] text-on-primary">
+            <span className="material-symbols-outlined text-[20px] text-white">
               confirmation_number
             </span>
           </span>
-          <span className="font-headline text-title-lg text-on-surface">
-            PVR INOX • EventPass
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="font-headline text-title-lg text-on-surface">
+              PVR INOX • EventPass
+            </span>
+            <span className="hidden sm:inline-block bg-bms-red text-white px-1.5 py-0.5 border border-outline font-label text-[10px] uppercase tracking-wider">
+              LIVE
+            </span>
+          </div>
         </Link>
 
         <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-2 sm:gap-3">

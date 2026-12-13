@@ -1,7 +1,3 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ApiClientError } from '../api/client';
-import { useAuth } from '../context/AuthContext';
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -71,10 +67,10 @@ export function RegisterPage() {
             className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary"
           >
             <span
-              className="inline-flex items-center justify-center w-9 h-9 bg-primary border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
+              className="inline-flex items-center justify-center w-9 h-9 bg-bms-red border-2 border-outline shadow-[2px_2px_0px_#0F172A]"
               aria-hidden="true"
             >
-              <span className="material-symbols-outlined text-[20px] text-on-primary">
+              <span className="material-symbols-outlined text-[20px] text-white">
                 confirmation_number
               </span>
             </span>
@@ -98,7 +94,13 @@ export function RegisterPage() {
       </header>
 
       {/* Main Auth Content */}
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
+      <main
+        className="flex-1 flex items-center justify-center px-6 py-12 relative bg-cover bg-center"
+        style={{
+          backgroundImage:
+            'linear-gradient(to bottom right, rgba(248, 250, 252, 0.90), rgba(224, 242, 254, 0.86)), url("/images/theatre-bg.jpg")',
+        }}
+      >
         <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Editorial Column */}
           <section className="lg:col-span-5 flex flex-col gap-6">
@@ -108,7 +110,7 @@ export function RegisterPage() {
               </span>
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance mt-2">
                 Reserve your{' '}
-                <span className="inline-block bg-secondary text-on-secondary border-2 border-outline px-2 py-0.5 rotate-1 shadow-[3px_3px_0px_#0F172A]">
+                <span className="inline-block bg-bms-red text-white border-2 border-outline px-2 py-0.5 rotate-1 shadow-[3px_3px_0px_#0F172A]">
                   front-row
                 </span>{' '}
                 seats in minutes.
@@ -119,6 +121,40 @@ export function RegisterPage() {
               Create your free EventPass account to book concerts, conferences, sports, and PVR
               INOX cinema events.
             </p>
+
+            {/* BookMyShow-style Mini Poster Strip */}
+            <div className="grid grid-cols-3 gap-3 max-w-sm">
+              <div className="border-2 border-outline shadow-[3px_3px_0px_#0F172A] overflow-hidden bg-inverse-surface">
+                <img
+                  src="/images/poster-theatre.jpg"
+                  alt="Cinema premieres"
+                  className="w-full h-20 object-cover"
+                />
+                <div className="px-2 py-1 bg-bms-red text-white font-label text-[11px] text-center uppercase">
+                  IMAX
+                </div>
+              </div>
+              <div className="border-2 border-outline shadow-[3px_3px_0px_#0F172A] overflow-hidden bg-inverse-surface">
+                <img
+                  src="/images/poster-concert.jpg"
+                  alt="Live concerts"
+                  className="w-full h-20 object-cover"
+                />
+                <div className="px-2 py-1 bg-primary text-on-primary font-label text-[11px] text-center uppercase">
+                  Concerts
+                </div>
+              </div>
+              <div className="border-2 border-outline shadow-[3px_3px_0px_#0F172A] overflow-hidden bg-inverse-surface">
+                <img
+                  src="/images/poster-sports.jpg"
+                  alt="Live sports"
+                  className="w-full h-20 object-cover"
+                />
+                <div className="px-2 py-1 bg-inverse-surface text-white font-label text-[11px] text-center uppercase">
+                  Sports
+                </div>
+              </div>
+            </div>
 
             {/* Value Checklist */}
             <ul className="flex flex-col gap-3">
