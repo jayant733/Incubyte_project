@@ -1,3 +1,7 @@
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ApiClientError } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 
 export function RegisterPage() {
   const navigate = useNavigate();
