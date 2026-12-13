@@ -9,8 +9,8 @@ function daysFromNow(days: number, hour = 19, minute = 30): Date {
 }
 
 export async function seedDatabase(client: PrismaClient, forceEvents = false): Promise<void> {
-  const adminPasswordHash = await bcrypt.hash('AdminPass123!', 12);
-  const userPasswordHash = await bcrypt.hash('UserPass123!', 12);
+  const adminPasswordHash = await bcrypt.hash('AdminPass123!', 10);
+  const userPasswordHash = await bcrypt.hash('UserPass123!', 10);
 
   await client.user.upsert({
     where: { email: 'admin@eventbooker.local' },
@@ -186,11 +186,18 @@ export async function seedDatabase(client: PrismaClient, forceEvents = false): P
     },
   ];
 
-  for (const event of sampleEvents) {
-    await client.event.upsert({
-      where: { eventCode: event.eventCode },
-      update: {},
-      create: event,
+  if (forceEvents) {
+    for (const event of sampleEvents) {
+      await client.event.upsert({
+        where: { eventCode: event.eventCode },
+        update: {},
+        create: event,
+      });
+    }
+  } else {
+    await client.event.createMany({
+      data: sampleEvents,
+      skipDuplicates: true,
     });
   }
 

@@ -6,23 +6,30 @@ import { seedDatabase } from './config/seedData';
 
 const app = createApp();
 
-const server = app.listen(env.PORT, () => {
-  logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Server started');
+async function startServer() {
   if (env.NODE_ENV !== 'test') {
-    void seedDatabase(prisma, false).catch((err) => {
+    try {
+      await seedDatabase(prisma, false);
+    } catch (err) {
       logger.error({ err }, 'Startup seed failed');
+    }
+  }
+
+  const server = app.listen(env.PORT, () => {
+    logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Server started');
+  });
+
+  async function shutdown(signal: string): Promise<void> {
+    logger.info({ signal }, 'Shutting down server');
+    server.close(async () => {
+      await prisma.$disconnect();
+      logger.info('Database connection closed');
+      process.exit(0);
     });
   }
-});
 
-async function shutdown(signal: string): Promise<void> {
-  logger.info({ signal }, 'Shutting down server');
-  server.close(async () => {
-    await prisma.$disconnect();
-    logger.info('Database connection closed');
-    process.exit(0);
-  });
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
-process.on('SIGINT', () => void shutdown('SIGINT'));
-process.on('SIGTERM', () => void shutdown('SIGTERM'));
+void startServer();
