@@ -68,9 +68,12 @@ npm run prisma:seed   # Seeds demo admin, demo user, and sample upcoming events
 npm run dev           # Starts API server on http://localhost:5000 (Swagger: /api-docs)
 ```
 
-**Demo Accounts (after seeding):**
-- **Admin**: `admin@eventbooker.local` / `AdminPass123!`
-- **User**: `user@eventbooker.local` / `UserPass123!`
+### Demo Credentials (after seeding)
+
+| Role | Email / ID | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@eventbooker.local` | `AdminPass123!` |
+| **User** | `user@eventbooker.local` | `UserPass123!` |
 
 ### 2. Frontend Setup
 ```bash
@@ -106,7 +109,17 @@ Frontend production build (`cd frontend && npm run build`):
 
 ## Screenshots
 
-> Add screenshots of the running application here (Login, Register, Upcoming Events Dashboard, Book Tickets Modal, My Bookings, and Admin Console).
+### Login Page
+![Login Page](docs/screenshots/login.jpg)
+
+### Upcoming Events Dashboard
+![Upcoming Events Dashboard](docs/screenshots/events-dashboard.jpg)
+
+### Upcoming Events Dashboard (Admin View)
+![Upcoming Events Dashboard (Admin View)](docs/screenshots/admin-dashboard.jpg)
+
+### My Bookings
+![My Bookings](docs/screenshots/my-bookings.jpg)
 
 ---
 
