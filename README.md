@@ -1,6 +1,16 @@
 # Event Ticket Booking System (PVR INOX • EventPass)
 
-A full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Express, Prisma (SQLite), React, and Tailwind CSS** using a **Test-Driven Development (TDD)** workflow.
+A full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Express, Prisma (PostgreSQL), React, and Tailwind CSS** using a **Test-Driven Development (TDD)** workflow.
+
+## Quick Access & Demo Credentials
+
+- **Admin Console URL:** `/admin/events` (Local: `http://localhost:5173/admin/events`)
+- **API Docs (Swagger):** `/api-docs` (Local: `http://localhost:5000/api-docs`)
+
+| Role | Email / ID | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@eventbooker.local` | `AdminPass123!` |
+| **User** | `user@eventbooker.local` | `UserPass123!` |
 
 ---
 
